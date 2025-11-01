@@ -1,0 +1,32 @@
+{
+    "name": "thumbnail-bot/telegram-thumbnail-bot",
+    "description": "Telegram Bot for extracting thumbnails from videos",
+    "type": "project",
+    "require": {
+        "php": "^8.1",
+        "ext-curl": "*",
+        "ext-json": "*",
+        "ext-mbstring": "*",
+        "ext-gd": "*",
+        "ext-fileinfo": "*"
+    },
+    "require-dev": {
+        "ext-ffmpeg": "*"
+    },
+    "autoload": {
+        "psr-4": {
+            "App\\": "src/"
+        }
+    },
+    "scripts": {
+        "post-install-cmd": [
+            "chmod -R 755 .",
+            "mkdir -p /tmp/thumbnail_bot",
+            "touch user_stats.json error_log.json rate_limits.json bot_start_time.txt",
+            "chmod 666 user_stats.json error_log.json rate_limits.json bot_start_time.txt"
+        ]
+    },
+    "config": {
+        "platform-check": false
+    }
+}
